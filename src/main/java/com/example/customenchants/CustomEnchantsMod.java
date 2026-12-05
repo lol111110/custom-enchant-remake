@@ -7,7 +7,6 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.argument.IdentifierArgumentType;
 import net.minecraft.enchantment.Enchantment;
-import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -32,7 +31,7 @@ public class CustomEnchantsMod implements ModInitializer {
     private static final List<String> PVP_ENCHANTS = List.of(
             "lifesteal", "critical", "thunder_strike", "poison_aspect",
             "wither_aspect", "frostbite", "execute", "bleed",
-            "disarm", "armor_shred", "cleave", "rage"
+            "armor_shred", "rage"
     );
 
     private static final List<String> MINE_ENCHANTS = List.of(
@@ -41,8 +40,8 @@ public class CustomEnchantsMod implements ModInitializer {
     );
 
     private static final List<String> ARMOR_ENCHANTS = List.of(
-            "mending_plus", "thorns_aura", "knockback_resist", "fire_ward",
-            "magnet", "night_vision", "water_breathing", "auto_feed",
+            "mending_plus", "knockback_resist", "fire_ward",
+            "night_vision", "water_breathing", "auto_feed",
             "speed_boost", "jump_boost", "no_fall", "water_walker"
     );
 
@@ -52,7 +51,6 @@ public class CustomEnchantsMod implements ModInitializer {
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(CommandManager.literal("ce")
-                    .requires(source -> source.hasPermissionLevel(2))
                     .then(CommandManager.literal("give")
                             .then(CommandManager.argument("enchant", IdentifierArgumentType.identifier())
                                     .suggests((ctx, builder) -> CommandSource.suggestIdentifiers(
